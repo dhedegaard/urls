@@ -55,6 +55,12 @@ class ViewsTestCase(TestCase):
         self.assertContains(response, r"x\u0027)\u003Balert(1)\u003B//")
         self.assertNotContains(response, "delete x&#x27;")
 
+    def test_login_without_next_redirects_to_list(self):
+        response = self.client.post(
+            reverse("urls_login"), {"username": "testuser", "password": "testpass"}
+        )
+        self.assertRedirects(response, reverse("list"))
+
     def test_login_failure_does_not_echo_password(self):
         response = self.client.post(
             reverse("urls_login"),

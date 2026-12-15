@@ -66,6 +66,9 @@ USE_TZ = True
 STATIC_ROOT = os.path.join(ROOT, "staticfiles/")
 STATIC_URL = "/static/"
 
+# Django defaults to /accounts/profile/, which this app doesn't have.
+LOGIN_REDIRECT_URL = "list"
+
 STATICFILES_FINDERS = (
     "django.contrib.staticfiles.finders.FileSystemFinder",
     "django.contrib.staticfiles.finders.AppDirectoriesFinder",
