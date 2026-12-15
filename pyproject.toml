@@ -17,6 +17,7 @@ dev = [
     "coverage>=7.14.0",
     "django-stubs==6.1.*",
     "pyright[nodejs]>=1.1.410",
+    "pytailwindcss>=0.4.2",
     "ruff>=0.17.7",
     "types-requests>=2.33.0.20260518",
 ]

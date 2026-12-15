@@ -1,73 +1,66 @@
 {% extends 'base.html' %}
 {% block navbar %}
 {% if user.is_authenticated %}
-<ul class="navbar-nav nav">
-    <li>
-        <a href="{% url 'create' %}">
-            Create Redirect
-        </a>
-    </li>
-</ul>
+<a href="{% url 'create' %}" class="hover:text-white">Create Redirect</a>
 {% endif %}
 {% endblock %}
 {% block content %}
-{% if messages %}
-    {% for message in messages %}
-    <div class="alert alert-success">
-        <p>{{ message }}</p>
-    </div>
-    {% endfor %}
-{% endif %}
+{% for message in messages %}
+<div class="alert alert-success">{{ message }}</div>
+{% endfor %}
 
 {% if urls|length == 0 %}
 <div class="alert alert-info">There are no {% if not user.is_authenticated %}public{% endif %} urls in the database.</div>
 {% else %}
-<div class="table-responsive">
-    <table class="table table-condensed table-hover table-striped table-bordered">
-        <tr>
-            <th>Keyword</th>
-            <th class="hidden-xs hidden-sm">Proxy</th>
-            {% if user.is_authenticated %}
-            <th class="hidden-xs hidden-sm">Public</th>
-            {% endif %}
-            <th class="hidden-xs hidden-sm">URL</th>
-            {% if user.is_authenticated %}
-            <th class="nowrap hidden-xs hidden-sm">Edited by</th>
-            <th class="nowrap hidden-xs hidden-sm">Edited when</th>
-            <th>Actions</th>
-            {% endif %}
-        </tr>
-        {% for url in urls %}
-        <tr>
-            <td class="nowrap"><a href="{% url 'redirector' keyword=url.keyword %}" target="_blank">{{ url.keyword }} <span aria-hidden="true">↗</span></a></td>
-            <td class="hidden-xs hidden-sm">
-                {% if url.proxy %}<span title="Yes">✓</span>{% else %}<span title="No">✗</span>{% endif %}
-            </td>
-            {% if user.is_authenticated %}
-            <td class="hidden-xs hidden-sm">
-                {% if url.public %}<span title="Yes">✓</span>{% else %}<span title="No">✗</span>{% endif %}
-            </td>
-            {% endif %}
-            <td class="nowrap hidden-xs hidden-sm" title="{{ url.url }}">{{ url.url|truncatechars:50 }}</td>
-            {% if user.is_authenticated %}
-            <td class="nowrap hidden-xs hidden-sm">{{ url.user.username }}</td>
-            <td class="nowrap hidden-xs hidden-sm">{{ url.created }}</td>
-            <td class="nowrap">
-                <a href="{% url 'edit' url.keyword %}"
-                   class="btn btn-xs btn-warning">
-                    <span aria-hidden="true">✎</span> Edit
-                </a>
-                <form style="display: inline;" method="POST" action="{% url 'delete' url.keyword %}">
-                  {% csrf_token %}
-                  <button type="submit" class="btn btn-xs btn-danger"
-                          onclick="return confirm('Are you sure you want to delete {{ url.keyword }} ?')">
-                    Delete
-                  </button>
-                </form>
-            </td>
-            {% endif %}
-        </tr>
-        {% endfor %}
+<div class="overflow-x-auto">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Keyword</th>
+                <th class="hidden lg:table-cell">Proxy</th>
+                {% if user.is_authenticated %}
+                <th class="hidden lg:table-cell">Public</th>
+                {% endif %}
+                <th class="hidden lg:table-cell">URL</th>
+                {% if user.is_authenticated %}
+                <th class="hidden whitespace-nowrap lg:table-cell">Edited by</th>
+                <th class="hidden whitespace-nowrap lg:table-cell">Edited when</th>
+                <th>Actions</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for url in urls %}
+            <tr>
+                <td class="whitespace-nowrap"><a href="{% url 'redirector' keyword=url.keyword %}" target="_blank" class="text-blue-700 hover:underline">{{ url.keyword }} <span aria-hidden="true">↗</span></a></td>
+                <td class="hidden lg:table-cell">
+                    {% if url.proxy %}<span title="Yes">✓</span>{% else %}<span title="No">✗</span>{% endif %}
+                </td>
+                {% if user.is_authenticated %}
+                <td class="hidden lg:table-cell">
+                    {% if url.public %}<span title="Yes">✓</span>{% else %}<span title="No">✗</span>{% endif %}
+                </td>
+                {% endif %}
+                <td class="hidden whitespace-nowrap lg:table-cell" title="{{ url.url }}">{{ url.url|truncatechars:50 }}</td>
+                {% if user.is_authenticated %}
+                <td class="hidden whitespace-nowrap lg:table-cell">{{ url.user.username }}</td>
+                <td class="hidden whitespace-nowrap lg:table-cell">{{ url.created }}</td>
+                <td class="whitespace-nowrap">
+                    <a href="{% url 'edit' url.keyword %}" class="btn btn-sm btn-warning">
+                        <span aria-hidden="true">✎</span> Edit
+                    </a>
+                    <form class="inline" method="POST" action="{% url 'delete' url.keyword %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-danger"
+                                onclick="return confirm('Are you sure you want to delete {{ url.keyword }} ?')">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
     </table>
 </div>
 {% endif %}

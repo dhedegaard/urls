@@ -13,7 +13,7 @@ class UrlForm(forms.ModelForm):
         required=True,
         max_length=Url._meta.get_field("url").max_length,  # type: ignore[union-attr]
         validators=[URLValidator()],
-        widget=forms.TextInput(attrs={"class": "form-control"}),
+        widget=forms.TextInput(attrs={"class": "input"}),
     )
     slugify = forms.BooleanField(label="Slugify the keyword ?", required=False)
 
@@ -27,7 +27,7 @@ class UrlForm(forms.ModelForm):
             "public",
         ]
         widgets = {
-            "keyword": forms.TextInput(attrs={"class": "form-control"}),
+            "keyword": forms.TextInput(attrs={"class": "input"}),
         }
 
     def clean(self) -> dict[str, Any]:
