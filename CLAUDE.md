@@ -12,6 +12,8 @@ Dependencies are managed with [uv](https://docs.astral.sh/uv/) via `pyproject.to
 
 **Django tracks the 6.x line toward the 6.2 LTS** (expected April 2027). Move to 6.2 once it ships and stay on LTS releases after that. Keep `django-stubs` on the same minor version as Django.
 
+Dependabot (`.github/dependabot.yml`) opens weekly PRs for uv and GitHub Actions: Django with django-stubs as one group, every other minor/patch bump as another, and Django majors ignored, so move to a future LTS major by hand. It doesn't cover the Python version (`python:3.14` images, `requires-python`, pyright and ruff targets) or the vendored Pico file; bump those by hand.
+
 Runtime deps are exact pins (`==`) in `pyproject.toml`: bump the pin, then `uv lock`, because `uv lock --upgrade-package` alone changes nothing. Dev deps are `>=` ranges, so `--upgrade-package` works for them.
 
 Audit: `uv export --frozen --no-hashes --no-emit-project > <scratch>/req.txt && uvx pip-audit -r <scratch>/req.txt --no-deps --disable-pip`.
