@@ -9,6 +9,7 @@ ENV PORT=8080 \
 COPY . ./
 RUN uv sync --frozen && \
   uv run ruff check . && \
+  uv run ruff format --check . && \
   uv run pyright . && \
   uv run manage.py test && \
   uv run manage.py collectstatic -c --noinput
