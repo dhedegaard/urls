@@ -10,8 +10,6 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 
-ADMINS = (("Dennis Hedegaard", "dennis@dhedegaard.dk"),)
-
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
@@ -102,20 +100,12 @@ INSTALLED_APPS = (
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
-    "filters": {"require_debug_false": {"()": "django.utils.log.RequireDebugFalse"}},
-    "handlers": {
-        "mail_admins": {
-            "level": "ERROR",
-            "filters": ["require_debug_false"],
-            "class": "django.utils.log.AdminEmailHandler",
-        }
-    },
+    # Replaces Django's default "django" handlers (console only when DEBUG, plus
+    # mail_admins, which had no mail server configured) so errors always reach
+    # the container logs.
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
     "loggers": {
-        "django.request": {
-            "handlers": ["mail_admins"],
-            "level": "ERROR",
-            "propagate": True,
-        },
+        "django": {"handlers": ["console"], "level": "ERROR"},
     },
 }
 
