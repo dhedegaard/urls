@@ -1,8 +1,10 @@
+import hashlib
 from collections.abc import Iterator
 from typing import cast
 from unittest import mock
 
 from django.contrib.auth.models import User
+from django.contrib.staticfiles import finders
 from django.forms import Form
 from django.http import HttpResponseServerError, StreamingHttpResponse
 from django.test import TestCase
@@ -10,6 +12,7 @@ from django.urls import reverse
 from requests.exceptions import ConnectionError, RequestException, Timeout
 
 from .models import Url
+from .templatetags.versioned_static import versioned_static
 from .views import _redirect_proxy  # type: ignore
 
 
@@ -60,6 +63,18 @@ class ViewsTestCase(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'value="testuser"')
         self.assertNotContains(response, "wrong-secret-pw")
+
+    def test_stylesheets_carry_content_hash(self):
+        css = finders.find("style.css")
+        assert isinstance(css, str)
+        with open(css, "rb") as f:
+            digest = hashlib.sha256(f.read()).hexdigest()[:12]
+        response = self.client.get(reverse("list"))
+        self.assertContains(response, f'href="/static/style.css?v={digest}"')
+        self.assertContains(response, 'href="/static/pico.min.css?v=')
+
+    def test_versioned_static_missing_file_falls_back(self):
+        self.assertEqual(versioned_static("nope.css"), "/static/nope.css")
 
     def test_login(self):
         response = self.client.get(reverse("urls_login"))
