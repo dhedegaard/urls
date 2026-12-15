@@ -1,6 +1,0 @@
-[report]
-omit = venv*,urls/wsgi.py
-exclude_lines=
-    pragma: nocover
-    def __repr__
-    def __unicode__

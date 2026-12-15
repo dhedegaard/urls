@@ -32,7 +32,10 @@ target-version = "py314"
 line-length = 88
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I"]
+select = ["E", "F", "W", "I", "UP", "B", "DJ"]
 
 [tool.ruff.format]
 exclude = ["urls/migrations/*"]
+
+[tool.coverage.run]
+omit = ["urls/wsgi.py"]

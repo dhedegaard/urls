@@ -12,11 +12,11 @@ class Url(models.Model):
     proxy = models.BooleanField(verbose_name="Proxy requests", default=False)
     public = models.BooleanField(verbose_name="Public redirect", default=False)
 
+    class Meta:
+        ordering = ["keyword"]
+
     def __str__(self) -> str:
         return (
             f"keyword: {self.keyword}, url: {self.url}, "
             f"proxy: {self.proxy}, public: {self.public}"
         )
-
-    class Meta:
-        ordering = ["keyword"]

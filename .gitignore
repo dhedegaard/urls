@@ -1,62 +1,19 @@
-.anjuta
-.tm_project*
-.libs
-.deps
-.*swp
-.nautilus-metafile.xml
-*.autosave
-*.pws
-*.bak
-*~
-#*#
-*.gladep
-*.la
-*.lo
-*.o
-*.class
+# Python / uv
+__pycache__/
 *.pyc
-aclocal.m4
-autom4te.cache
-config.h
-config.h.in
-config.log
-config.status
-configure
-intltool-extract*
-intltool-merge*
-intltool-modules*
-intltool-update*
-libtool
-prepare.sh
-stamp-h*
-ltmain.sh
-mkinstalldirs
-config.guess
-config.sub
-Makefile
-Makefile.in
-*CMakeCache.txt
-*CMakeFiles
-*cmake_install.cmake
-bin
-build
-install_manifest.txt
+.venv/
+venv/
+.ruff_cache/
 
-Debug
-Release
-java.policy.applet
-javadoc
-*.suo
-.ropeproject
-.vagrant
-.DS_Store
-
-.idea
-staticfiles
-
+# Coverage
 .coverage
-htmlcov
+htmlcov/
 
+# Local app data
 urls.db
-venv
-.vscode
+staticfiles/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
