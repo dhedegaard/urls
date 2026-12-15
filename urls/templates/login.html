@@ -18,8 +18,7 @@
 
     <label for="password" class="font-medium sm:pt-2">{{ form.password.label }}</label>
     <div>
-        <input type="password" id="password" name="password" class="input"
-               value="{{ form.password.value|default:'' }}"{% if form.password.errors %} aria-invalid="true"{% endif %}>
+        <input type="password" id="password" name="password" class="input"{% if form.password.errors %} aria-invalid="true"{% endif %}>
         {% for error in form.password.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
     </div>
 

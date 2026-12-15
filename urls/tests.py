@@ -52,6 +52,15 @@ class ViewsTestCase(TestCase):
         self.assertContains(response, r"x\u0027)\u003Balert(1)\u003B//")
         self.assertNotContains(response, "delete x&#x27;")
 
+    def test_login_failure_does_not_echo_password(self):
+        response = self.client.post(
+            reverse("urls_login"),
+            {"username": "testuser", "password": "wrong-secret-pw"},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'value="testuser"')
+        self.assertNotContains(response, "wrong-secret-pw")
+
     def test_login(self):
         response = self.client.get(reverse("urls_login"))
         self.assertEqual(response.status_code, 200)
