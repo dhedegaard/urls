@@ -35,5 +35,6 @@ line-length = 88
 select = ["E", "F", "W", "I"]
 
 [tool.ruff.format]
+exclude = ["urls/migrations/*"]
 quote-style = "double"
 indent-style = "space"
