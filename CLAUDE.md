@@ -70,4 +70,4 @@ The entire app lives in the `urls/` package (which is also the Django project pa
 
 ## Deployment
 
-The Dockerfile runs `ruff check`, `ruff format --check`, pyright, tests, and `collectstatic` at build time, then `migrate` + `gunicorn` at startup. CI (GitHub Actions) builds and pushes to `ghcr.io` on pushes to `master`. The uv image stays on `ghcr.io/astral-sh/uv:latest` on purpose; don't pin it.
+The Dockerfile has two stages. The `build` stage runs `ruff check`, `ruff format --check`, pyright, tests, and `collectstatic`. The runtime stage (`python:3.14-slim`) has runtime deps only, with no uv or dev tools, so commands use the venv directly (`python manage.py …`, not `uv run`). It runs `migrate` + `gunicorn` at startup as the non-root `app` user. That user needs a home dir for gunicorn's control socket (`~/.gunicorn/gunicorn.ctl`). CI (GitHub Actions) builds and pushes to `ghcr.io` on pushes to `master`. The uv image stays on `ghcr.io/astral-sh/uv:latest` on purpose; don't pin it.

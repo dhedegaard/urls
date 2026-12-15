@@ -1,0 +1,14 @@
+.git
+.github
+.claude
+.venv
+venv
+**/__pycache__
+.ruff_cache
+.coverage
+htmlcov
+staticfiles
+urls.db
+.idea
+.vscode
+**/.DS_Store
