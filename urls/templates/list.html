@@ -30,7 +30,7 @@
             {% if user.is_authenticated %}
             <th class="hidden-xs hidden-sm">Public</th>
             {% endif %}
-            <th>URL</th>
+            <th class="hidden-xs hidden-sm">URL</th>
             {% if user.is_authenticated %}
             <th class="nowrap hidden-xs hidden-sm">Edited by</th>
             <th class="nowrap hidden-xs hidden-sm">Edited when</th>
@@ -39,36 +39,28 @@
         </tr>
         {% for url in urls %}
         <tr>
-            <td class="nowrap">{{ url.keyword }}</td>
+            <td class="nowrap"><a href="{% url 'redirector' keyword=url.keyword %}" target="_blank">{{ url.keyword }} <span aria-hidden="true">↗</span></a></td>
             <td class="hidden-xs hidden-sm">
-                <i class="fa fa-lg {% if url.proxy %}fa-check{% else %}fa-times{% endif %}"></i>
+                {% if url.proxy %}<span title="Yes">✓</span>{% else %}<span title="No">✗</span>{% endif %}
             </td>
             {% if user.is_authenticated %}
             <td class="hidden-xs hidden-sm">
-                <i class="fa fa-lg {% if url.public %}fa-check{% else %}fa-times{% endif %}"></i>
+                {% if url.public %}<span title="Yes">✓</span>{% else %}<span title="No">✗</span>{% endif %}
             </td>
             {% endif %}
-            <td class="nowrap">
-                <a href="{% url 'redirector' keyword=url.keyword %}"
-                   target="_blank">
-                   <i class="fa fa-link"></i>
-                </a>
-                <span class="hidden-xs hidden-sm" title="{{ url.url }}">{{ url.url|truncatechars:50 }}</span>
-            </td>
+            <td class="nowrap hidden-xs hidden-sm" title="{{ url.url }}">{{ url.url|truncatechars:50 }}</td>
             {% if user.is_authenticated %}
             <td class="nowrap hidden-xs hidden-sm">{{ url.user.username }}</td>
             <td class="nowrap hidden-xs hidden-sm">{{ url.created }}</td>
             <td class="nowrap">
                 <a href="{% url 'edit' url.keyword %}"
                    class="btn btn-xs btn-warning">
-                    <i class="fa fa-edit"></i>
-                    Edit
+                    <span aria-hidden="true">✎</span> Edit
                 </a>
                 <form style="display: inline;" method="POST" action="{% url 'delete' url.keyword %}">
                   {% csrf_token %}
                   <button type="submit" class="btn btn-xs btn-danger"
                           onclick="return confirm('Are you sure you want to delete {{ url.keyword }} ?')">
-                        <i class="fa fa-trash-o"></i>
                     Delete
                   </button>
                 </form>
