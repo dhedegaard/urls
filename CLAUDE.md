@@ -10,7 +10,7 @@ A minimal Django app that maps short keywords to URLs, supporting HTTP 302 redir
 
 Dependencies are managed with [uv](https://docs.astral.sh/uv/) via `pyproject.toml` and locked in `uv.lock`. Python is pinned to `==3.14.*` (also the `python:3.14` base image and pyright's `pythonVersion`); ruff targets `py314`.
 
-**Django must stay on an LTS release.** Only upgrade Django between LTS versions (e.g. 4.2 → 5.2 → 6.2); do not move to non-LTS feature releases. Keep `django-stubs` aligned to the same major version.
+**Django tracks the 6.x line toward the 6.2 LTS** (expected April 2027). Move to 6.2 once it ships and stay on LTS releases after that. Keep `django-stubs` on the same minor version as Django.
 
 Runtime deps are exact pins (`==`) in `pyproject.toml`: bump the pin, then `uv lock`, because `uv lock --upgrade-package` alone changes nothing. Dev deps are `>=` ranges, so `--upgrade-package` works for them.
 
