@@ -12,7 +12,6 @@ htmlcov/
 # Local app data
 urls.db
 staticfiles/
-urls/static/style.css
 
 # Editors / OS
 .idea/

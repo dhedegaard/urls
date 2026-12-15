@@ -1,0 +1,80 @@
+/* Small additions on top of Pico (pico.min.css, vendored v2.1.1). */
+
+nav {
+    flex-wrap: wrap;
+}
+nav form {
+    margin: 0;
+}
+
+.narrow {
+    max-width: 32rem;
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+/* Columns that only fit on wide screens. */
+@media (max-width: 1023px) {
+    .wide {
+        display: none;
+    }
+}
+
+/* Pico has no alerts. */
+.notice {
+    padding: var(--pico-spacing);
+    margin-bottom: var(--pico-spacing);
+    border-left: 0.25rem solid var(--pico-primary);
+    border-radius: var(--pico-border-radius);
+    background: var(--pico-card-background-color);
+}
+.notice.success {
+    border-color: var(--pico-ins-color);
+}
+.notice.error {
+    border-color: var(--pico-del-color);
+}
+
+/* Pico's tables are roomy; the list has many columns. */
+table {
+    --pico-spacing: 0.75rem;
+    font-size: 0.9rem;
+}
+
+/* Compact buttons for table rows (Pico makes submit buttons full width). */
+.small,
+button.small {
+    width: auto;
+    margin: 0;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.875rem;
+}
+form.inline {
+    display: inline;
+    margin: 0;
+}
+.danger,
+.danger:hover {
+    --pico-background-color: var(--pico-del-color);
+    --pico-border-color: var(--pico-del-color);
+    --pico-color: #fff;
+}
+.danger:hover {
+    filter: brightness(0.9);
+}
+
+/* A POST button (logout) that looks like a link. */
+nav button.link-button {
+    display: inline;
+    width: auto;
+    vertical-align: baseline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--pico-primary);
+    font-size: inherit;
+    text-decoration: underline;
+}

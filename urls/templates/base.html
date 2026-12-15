@@ -4,28 +4,34 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <link rel="icon" href="{% static 'favicon.ico' %}">
+    <link rel="stylesheet" href="{% static 'pico.min.css' %}">
     <link rel="stylesheet" href="{% static 'style.css' %}">
     <title>Redirects{% if title %} - {{ title }}{% endif %}</title>
 </head>
-<body class="bg-gray-50 text-gray-900">
-    <nav class="bg-gray-900 text-gray-300">
-        <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-            <span class="text-lg font-semibold text-white">Redirects{% if title %} - {{ title }}{% endif %}</span>
-            {% block navbar %}{% endblock %}
-            <div class="ml-auto">
-                {% if request.user.is_authenticated %}
-                    <form method="post" action="{% url 'urls_logout' %}">
-                        {% csrf_token %}
-                        Welcome {{ request.user.username }} (<button type="submit" class="cursor-pointer text-white hover:underline">Logout</button>)
-                    </form>
-                {% else %}
-                    Welcome {{ request.user.username|default:'anonymous' }} (<a href="{% url 'urls_login' %}?next={% url 'list' %}" class="text-white hover:underline">Login</a>)
-                {% endif %}
-            </div>
-        </div>
-    </nav>
-    <main class="mx-auto max-w-6xl px-4 py-6">
+<body>
+    <header class="container">
+        <nav>
+            <ul>
+                <li><strong>Redirects{% if title %} - {{ title }}{% endif %}</strong></li>
+                {% block navbar %}{% endblock %}
+            </ul>
+            <ul>
+                <li>
+                    {% if request.user.is_authenticated %}
+                        <form method="post" action="{% url 'urls_logout' %}">
+                            {% csrf_token %}
+                            Welcome {{ request.user.username }} (<button type="submit" class="link-button">Logout</button>)
+                        </form>
+                    {% else %}
+                        Welcome {{ request.user.username|default:'anonymous' }} (<a href="{% url 'urls_login' %}?next={% url 'list' %}">Login</a>)
+                    {% endif %}
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container">
         {% block content %}{% endblock %}
     </main>
 </body>

@@ -25,9 +25,6 @@ uv run manage.py test
 # Run tests with coverage
 uv run coverage run manage.py test && uv run coverage report
 
-# Build the CSS (generated, gitignored; needed before runserver shows styles)
-uv run tailwindcss -i urls/tailwind.css -o urls/static/style.css --watch
-
 # Run dev server (uses SQLite by default)
 uv run manage.py runserver
 
@@ -59,7 +56,7 @@ The entire app lives in the `urls/` package (which is also the Django project pa
 
 **Edit behavior:** The `create` view doubles as edit (routed at `<keyword>/edit/`). If the keyword itself is renamed during an edit, the old `Url` record is deleted after the new one is saved.
 
-**Styling:** Tailwind v4 via `pytailwindcss` (standalone CLI, no Node). `urls/tailwind.css` is the source: it scans only `urls/templates` and `urls/forms.py`, and defines the shared component classes (`.input`, `.btn*`, `.alert*`, `.data-table`). The Docker build pins the CLI with `TAILWINDCSS_VERSION`; bump it there.
+**Styling:** Pico CSS (`urls/static/pico.min.css`, vendored v2.1.1, no build step; upgrade by replacing the file). Templates are mostly semantic HTML; `urls/static/style.css` adds the few extras Pico lacks (`.notice`, `.small`/`.danger` buttons, `.wide` columns hidden below 1024px). Pico styles submit buttons full width with attribute selectors, so overrides need extra specificity (`button.small`).
 
 **Tests:** All tests are in `ViewsTestCase` in `urls/tests.py`. Proxy tests mock `urls.views.requests` (the whole module) and stub `get().iter_content`/`headers`. Failure tests must restore `requests_patch.exceptions.RequestException = RequestException`, or the view's `except` can't catch the side effect.
 
@@ -75,4 +72,4 @@ The entire app lives in the `urls/` package (which is also the Django project pa
 
 ## Deployment
 
-The Dockerfile has two stages. The `build` stage runs `ruff check`, `ruff format --check`, pyright, tests, the Tailwind build, and `collectstatic`. The runtime stage (`python:3.14-slim`) has runtime deps only, with no uv or dev tools, so commands use the venv directly (`python manage.py …`, not `uv run`). It runs `migrate` + `gunicorn` at startup as the non-root `app` user. That user needs a home dir for gunicorn's control socket (`~/.gunicorn/gunicorn.ctl`). CI (GitHub Actions) builds and pushes to `ghcr.io` on pushes to `master`. The uv image stays on `ghcr.io/astral-sh/uv:latest` on purpose; don't pin it.
+The Dockerfile has two stages. The `build` stage runs `ruff check`, `ruff format --check`, pyright, tests, and `collectstatic`. The runtime stage (`python:3.14-slim`) has runtime deps only, with no uv or dev tools, so commands use the venv directly (`python manage.py …`, not `uv run`). It runs `migrate` + `gunicorn` at startup as the non-root `app` user. That user needs a home dir for gunicorn's control socket (`~/.gunicorn/gunicorn.ctl`). CI (GitHub Actions) builds and pushes to `ghcr.io` on pushes to `master`. The uv image stays on `ghcr.io/astral-sh/uv:latest` on purpose; don't pin it.

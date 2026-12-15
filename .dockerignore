@@ -12,4 +12,3 @@ urls.db
 .idea
 .vscode
 **/.DS_Store
-urls/static/style.css

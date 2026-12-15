@@ -3,8 +3,7 @@ FROM python:3.14 AS build
 WORKDIR /app
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
-ENV DATABASE_URL='' \
-  TAILWINDCSS_VERSION=v4.3.5
+ENV DATABASE_URL=''
 
 COPY . ./
 RUN uv sync --frozen && \
@@ -12,7 +11,6 @@ RUN uv sync --frozen && \
   uv run ruff format --check . && \
   uv run pyright . && \
   uv run manage.py test && \
-  uv run tailwindcss -i urls/tailwind.css -o urls/static/style.css --minify && \
   uv run manage.py collectstatic -c --noinput
 
 # Runtime stage: runtime deps only, non-root.
