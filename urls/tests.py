@@ -43,6 +43,15 @@ class ViewsTestCase(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, "list.html")
 
+    def test_list_delete_confirm_escapes_keyword(self):
+        # The keyword sits in an inline JS string; HTML escaping alone is undone
+        # by the browser before the onclick runs.
+        Url.objects.create(keyword="x');alert(1);//", url="http://a.b/", user=self.user)
+        self._login()
+        response = self.client.get(reverse("list"))
+        self.assertContains(response, r"x\u0027)\u003Balert(1)\u003B//")
+        self.assertNotContains(response, "delete x&#x27;")
+
     def test_login(self):
         response = self.client.get(reverse("urls_login"))
         self.assertEqual(response.status_code, 200)
