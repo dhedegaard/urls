@@ -66,7 +66,7 @@ The entire app lives in the `urls/` package (which is also the Django project pa
 - **ALLOWED_HOSTS:** Defaults to localhost + dhedegaard.dk domains; override with comma-separated `ALLOWED_HOSTS` env var.
 - **CSRF_TRUSTED_ORIGINS:** Defaults to `https://` + each `ALLOWED_HOSTS` entry; override with a comma-separated env var. Secure session/CSRF cookies are on only when `PRODUCTION` is set.
 - **Port:** Set `PORT` env var to control the gunicorn port; the container binds gunicorn to `0.0.0.0:$PORT` and emits access logs to stdout.
-- **Local smoke test:** `DATABASE_URL` always adds `ssl_require=True`, so it can't point at SQLite. The default `urls.db` path is relative to the working directory, so run `manage.py`/`gunicorn --pythonpath <repo>` from a scratch dir to get a throwaway DB.
+- **Local smoke test:** `DATABASE_URL` always adds `ssl_require=True`, so it can't point at SQLite. The default `urls.db` path is relative to the working directory, so run `manage.py`/`gunicorn --pythonpath <repo>` from a scratch dir to get a throwaway DB. For Postgres, run `postgres:17 -c ssl=on -c ssl_cert_file=/etc/ssl/certs/ssl-cert-snakeoil.pem -c ssl_key_file=/etc/ssl/private/ssl-cert-snakeoil.key` and set `PGSSLROOTCERT=/nonexistent` on the host side, because `~/.postgresql/root.crt` on this Mac makes libpq verify the certificate even under `sslmode=require`.
 
 ## Deployment
 
