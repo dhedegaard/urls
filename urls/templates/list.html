@@ -16,15 +16,15 @@
     <table class="striped">
         <thead>
             <tr>
-                <th>Keyword</th>
+                <th class="keyword">Keyword</th>
                 <th class="wide">Proxy</th>
                 {% if user.is_authenticated %}
                 <th class="wide">Public</th>
                 {% endif %}
-                <th class="wide">URL</th>
+                <th class="wide fill">URL</th>
                 {% if user.is_authenticated %}
-                <th class="wide nowrap">Edited by</th>
-                <th class="wide nowrap">Edited when</th>
+                <th class="xwide">Edited by</th>
+                <th class="xwide">Edited when</th>
                 <th>Actions</th>
                 {% endif %}
             </tr>
@@ -32,7 +32,7 @@
         <tbody>
             {% for url in urls %}
             <tr>
-                <td class="nowrap"><a href="{% url 'redirector' keyword=url.keyword %}" target="_blank">{{ url.keyword }} <span aria-hidden="true">↗</span></a></td>
+                <td class="keyword"><a href="{% url 'redirector' keyword=url.keyword %}" target="_blank">{{ url.keyword }} <span aria-hidden="true">↗</span></a></td>
                 <td class="wide">
                     {% if url.proxy %}<span title="Yes">✓</span>{% else %}<span title="No">✗</span>{% endif %}
                 </td>
@@ -41,11 +41,11 @@
                     {% if url.public %}<span title="Yes">✓</span>{% else %}<span title="No">✗</span>{% endif %}
                 </td>
                 {% endif %}
-                <td class="wide nowrap" title="{{ url.url }}">{{ url.url|truncatechars:50 }}</td>
+                <td class="wide fill" title="{{ url.url }}">{{ url.url }}</td>
                 {% if user.is_authenticated %}
-                <td class="wide nowrap">{{ url.user.username }}</td>
-                <td class="wide nowrap">{{ url.created|date:"Y-m-d H:i" }}</td>
-                <td class="nowrap">
+                <td class="xwide">{{ url.user.username }}</td>
+                <td class="xwide">{{ url.created|date:"Y-m-d H:i" }}</td>
+                <td>
                     <a href="{% url 'edit' url.keyword %}" role="button" class="small secondary">
                         <span aria-hidden="true">✎</span> Edit
                     </a>

@@ -11,14 +11,22 @@ nav form {
     max-width: 32rem;
 }
 
-.nowrap {
-    white-space: nowrap;
+/* Columns that only fit on wide screens; .xwide needs the widest. */
+@media (max-width: 1279px) {
+    .xwide {
+        display: none;
+    }
 }
-
-/* Columns that only fit on wide screens. */
 @media (max-width: 1023px) {
     .wide {
         display: none;
+    }
+    /* Only Keyword and Actions are left; long keywords wrap instead. */
+    table th.keyword,
+    table td.keyword {
+        width: auto;
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
 }
 
@@ -41,6 +49,21 @@ nav form {
 table {
     --pico-spacing: 0.75rem;
     font-size: 0.9rem;
+}
+
+/* The URL column takes the leftover width and cuts off with an ellipsis, so the
+   other columns (Actions included) always fit. */
+th:not(.fill),
+td:not(.fill) {
+    width: 1%;
+    white-space: nowrap;
+}
+.fill {
+    width: 100%;
+    max-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 /* Compact buttons for table rows (Pico makes submit buttons full width). */
