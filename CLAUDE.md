@@ -15,8 +15,8 @@ uv run ruff check . && uv run ruff format --check . && uv run pyright . && uv ru
 ## Dependencies
 
 - uv with `pyproject.toml` + `uv.lock`. Python is `==3.14.*`, matching the `python:3.14` images, pyright's `pythonVersion` and ruff's `py314`; change all four together.
-- **Django tracks 6.x toward the 6.2 LTS** (expected April 2027). Move to 6.2 once it ships and stay on LTS releases after that. Keep `django-stubs` on the same minor version as Django.
-- Runtime deps are exact pins (`==`): bump the pin, then `uv lock` (`uv lock --upgrade-package` alone changes nothing). Dev deps are `>=` ranges, so `--upgrade-package` works for them.
+- **Django tracks 6.x toward the 6.2 LTS** (expected April 2027). Move to 6.2 once it ships and stay on LTS releases after that. Keep `django-stubs` pinned to the same version as Django and bump them together. Its patch releases can lag Django's by weeks: don't hold back a Django security fix for it; pin the newest `django-stubs` on the same minor and catch up later.
+- Runtime deps and `django-stubs` are exact pins (`==`): bump the pin, then `uv lock` (`uv lock --upgrade-package` alone changes nothing). Other dev deps are `>=` ranges, so `--upgrade-package` works for them.
 - Dependabot (`.github/dependabot.yml`) opens weekly PRs for uv and GitHub Actions, with Django and django-stubs grouped and Django majors ignored. Python and the vendored Pico file are bumped by hand.
 - Audit: `uv export --frozen --no-hashes --no-emit-project > <scratch>/req.txt && uvx pip-audit -r <scratch>/req.txt --no-deps --disable-pip`.
 
